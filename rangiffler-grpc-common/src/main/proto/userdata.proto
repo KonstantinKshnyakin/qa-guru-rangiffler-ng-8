@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package guru.qa.rangiffler.grpc.userdata;
+
+option java_multiple_files = true;
+option java_package = "guru.qa.rangiffler.grpc.userdata";
+option java_outer_classname = "UserdataServiceProto";
+
+service UserdataService {
+  rpc GetUserById(UserByIdRequest) returns (User) {}
+  rpc GetUserByUsername(UsernameRequest) returns (User) {}
+  rpc GetUserIdByUsername(UsernameRequest) returns (UserIdResponse) {}
+  rpc GetFriendsIds(UsernameRequest) returns (FriendIdsResponse) {}
+  rpc GetUsers(UsersRequest) returns (UsersResponse) {}
+  rpc UpdateUser(User) returns (User) {}
+  rpc UpdateFriendship(UpdateFriendshipRequest) returns (User) {}
+}
+
+message UsersRequest {
+  string username = 1;
+  string searchQuery = 2;
+  int32 page = 3;
+  int32 size = 4;
+  UsersRequestType type= 5;
+}
+
+message UsernameRequest {
+  string username = 1;
+}
+
+message UserByIdRequest {
+  string id = 1;
+}
+
+message UsersResponse {
+  repeated User users = 1;
+  bool hasNext = 2;
+}
+
+message FriendIdsResponse {
+  repeated string friendIds = 1;
+}
+
+message UserIdResponse {
+  string userId = 1;
+}
+
+message User {
+  string id = 1;
+  string username = 2;
+  string firstname = 3;
+  string lastname = 4;
+  bytes avatar = 5;
+  string countryCode = 6;
+  FriendStatus friendStatus = 7;
+}
+
+message UpdateFriendshipRequest {
+  string currentUserId = 1;
+  string otherUserId = 2;
+  FriendshipAction action = 3;
+}
+
+enum FriendshipAction {
+  FA_UNSPECIFIED = 0;
+  ADD = 1;
+  ACCEPT = 2;
+  REJECT = 3;
+  DELETE = 4;
+}
+
+enum FriendStatus {
+  FS_UNSPECIFIED = 0;
+  NOT_FRIEND = 1;
+  INVITATION_SENT = 2;
+  INVITATION_RECEIVED = 3;
+  FRIEND = 4;
+}
+
+enum UsersRequestType {
+  URT_UNSPECIFIED = 0;
+  ALL = 1;
+  OUTCOME_INVITE = 2;
+  INCOME_INVITE = 3;
+  FRIENDS = 4;
+}

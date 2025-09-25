@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+package  guru.qa.rangiffler.grpc.country;
+
+option java_multiple_files = true;
+option java_package = "guru.qa.rangiffler.grpc.country";
+option java_outer_classname = "CountryServiceProto";
+
+
+service CountryService {
+  rpc GetAllCountries(google.protobuf.Empty) returns (AllCountriesResponse) {}
+  rpc GetCountryByCode(GetCountryByCodeRequest) returns (Country) {}
+}
+
+message AllCountriesResponse {
+  repeated Country allCountries = 1;
+}
+
+message GetCountryByCodeRequest {
+  string code = 1;
+}
+
+message GetCountryByCodeResponse {
+  string id = 1;
+}
+
+message Country {
+  string flag = 1;
+  string code = 2;
+  string name = 3;
+}

@@ -1,0 +1,25 @@
+query GetFriends {
+  user {
+    friends(page: 0, size: 10, searchQuery: "") {
+      edges {
+        node {
+          id
+          username
+          firstname
+          surname
+          avatar
+          location {
+            code
+            name
+              flag
+          }
+            friendStatus
+        }
+      }
+      pageInfo {
+        hasPreviousPage
+        hasNextPage
+      }
+    }
+  }
+}

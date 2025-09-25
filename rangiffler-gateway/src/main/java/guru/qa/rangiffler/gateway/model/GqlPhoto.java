@@ -1,0 +1,15 @@
+package guru.qa.rangiffler.gateway.model;
+
+import java.time.LocalDate;
+import java.util.UUID;
+
+public record GqlPhoto(
+    UUID id,
+    String src,
+    GqlCountry country,
+    String description,
+    LocalDate creationDate,
+    GqlLikes likes
+) {
+
+}

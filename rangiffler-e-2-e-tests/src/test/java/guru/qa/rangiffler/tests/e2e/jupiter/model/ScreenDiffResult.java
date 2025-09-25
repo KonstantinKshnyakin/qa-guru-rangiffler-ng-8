@@ -1,0 +1,35 @@
+package guru.qa.rangiffler.tests.e2e.jupiter.model;
+
+
+import guru.qa.rangiffler.tests.e2e.jupiter.extension.ScreenShotTestExtension;
+import lombok.NonNull;
+import ru.yandex.qatools.ashot.comparison.ImageDiff;
+import ru.yandex.qatools.ashot.comparison.ImageDiffer;
+
+import java.awt.image.BufferedImage;
+import java.util.function.BooleanSupplier;
+
+public class ScreenDiffResult implements BooleanSupplier {
+
+    private final BufferedImage expected;
+    private final BufferedImage actual;
+    private final ImageDiff diff;
+    private final boolean hasDif;
+
+    public ScreenDiffResult(@NonNull BufferedImage expected, @NonNull BufferedImage actual) {
+        this.actual = actual;
+        this.expected = expected;
+        this.diff = new ImageDiffer().makeDiff(expected, actual);
+        this.hasDif = diff.hasDiff();
+    }
+
+    @Override
+    public boolean getAsBoolean() {
+        if (hasDif) {
+            ScreenShotTestExtension.setExpected(expected);
+            ScreenShotTestExtension.setActual(actual);
+            ScreenShotTestExtension.setDiff(diff.getMarkedImage());
+        }
+        return hasDif;
+    }
+}

@@ -1,9 +1,11 @@
 plugins {
     id 'java'
+    id 'io.spring.dependency-management'
 }
 
 allprojects {
-    apply plugin: 'java'
+    group = 'guru.qa.rangiffler'
+    version = "2.0.0"
 
     repositories {
         mavenCentral()
@@ -13,5 +15,37 @@ allprojects {
         toolchain {
             languageVersion = JavaLanguageVersion.of(21)
         }
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'io.spring.dependency-management'
+
+    ext {
+        dockerImage = System.getProperty("os.arch") in ["aarch64", "arm64"]
+                ? "arm64v8/eclipse-temurin:21-jdk"
+                : "eclipse-temurin:21-jdk"
+        dockerArch = System.getProperty("os.arch") in ["aarch64", "arm64"] ? "arm64" : "amd64"
+    }
+
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:${springBootVersion}"
+            mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+        }
+        dependencies {
+            // фиксируем версии, которых нет в BOM
+            dependency "net.devh:grpc-server-spring-boot-starter:${springGrpcVersion}"
+            dependency "net.devh:grpc-client-spring-boot-starter:${springGrpcVersion}"
+            dependency "com.tailrocks.graphql:graphql-datetime-spring-boot-starter:${springGraphqlDateTimeVersion}"
+            dependency "io.grpc:grpc-protobuf:${grpcVersion}"
+            dependency "io.grpc:grpc-stub:${grpcVersion}"
+            dependency "com.google.protobuf:protobuf-java:${protobufVersion}"
+        }
+    }
+
+    test {
+        useJUnitPlatform()
     }
 }

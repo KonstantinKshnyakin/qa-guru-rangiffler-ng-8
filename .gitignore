@@ -1,6 +1,9 @@
 HELP.md
 .gradle
-build/**
+logs
+
+build
+**/build
 !gradle/wrapper/gradle-wrapper.jar
 !gradle/wrapper/gradle-wrapper.properties
 !**/src/main/**/build/
@@ -37,3 +40,5 @@ out/
 ### VS Code ###
 .vscode/
 
+### gRPC generated files ###
+/rangiffler-grpc-common/src/generated/**

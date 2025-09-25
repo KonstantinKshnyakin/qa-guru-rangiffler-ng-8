@@ -7,6 +7,7 @@ import {FC} from "react";
 import {ActionButtons} from "../Table/ActionButtons";
 import PeopleOutlineOutlinedIcon from '@mui/icons-material/PeopleOutlineOutlined';
 import {TableToolbar} from "../Table/TableToolbar";
+import default_avatar from "./../../assets/default-avatar.png";
 
 const headCells: readonly HeadCell[] = [
     {
@@ -88,7 +89,7 @@ export const PeopleTable: FC<PeopleTableInterface> = ({
                                                 paddingBottom: 0,
                                             }}
                                         >
-                                            <Avatar src={row.avatar}/>
+                                            <Avatar src={row.avatar || default_avatar }/>
                                         </TableCell>
                                         <TableCell>{row.username}</TableCell>
                                         <TableCell>{row.firstname ?? "---"}</TableCell>
