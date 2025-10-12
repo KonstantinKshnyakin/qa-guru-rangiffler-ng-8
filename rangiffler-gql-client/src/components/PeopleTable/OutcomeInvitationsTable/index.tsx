@@ -10,6 +10,7 @@ export const OutcomeInvitationsTable = () => {
         setSearch(value);
         setPage(0);
     }
+
     const {data, hasNextPage, hasPreviousPage, refetch} = useGetOutcomeInvitations({page, search});
 
     const onSearchSubmit = () => {

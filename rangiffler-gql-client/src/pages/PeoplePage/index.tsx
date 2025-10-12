@@ -46,8 +46,8 @@ export const PeoplePage = () => {
         <Container>
             <Box sx={{width: '100%'}}>
                 <Tabs value={tabValue} onChange={handleChangeTab} aria-label="People tabs">
-                    <Tab label="Friends" value="friends"/>
                     <Tab label="All People" value="all"/>
+                    <Tab label="Friends" value="friends"/>
                     <Tab label="Outcome invitations" value="outcome"/>
                     <Tab label="Income invitations" value="income"/>
                 </Tabs>

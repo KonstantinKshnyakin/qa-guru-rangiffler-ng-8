@@ -1,0 +1,89 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+
+
+package  guru.qa.rangiffler.grpc.photo;
+
+option java_multiple_files = true;
+option java_package = "guru.qa.rangiffler.grpc.photo";
+option java_outer_classname = "PhotoServiceProto";
+
+service PhotoService {
+  rpc GetPhotos(PhotoRequest) returns(PhotoResponse) {}
+  rpc CreatePhoto(CreatePhotoRequest) returns(Photo) {}
+  rpc UpdatePhoto(UpdatePhotoRequest) returns(Photo) {}
+  rpc LikePhoto(LikePhotoRequest) returns(Photo) {}
+  rpc DeletePhoto(DeletePhotoRequest) returns (google.protobuf.BoolValue) {}
+  rpc GetStatistic(StatisticRequest) returns(StatisticResponse) {}
+}
+
+message PhotoRequest {
+  repeated string userIds = 1;
+  int32 page = 2;
+  int32 size = 3;
+}
+
+message CreatePhotoRequest {
+  string userId = 1;
+  bytes src = 2;
+  string countryCode = 3;
+  string description = 4;
+}
+
+message UpdatePhotoRequest {
+  string id = 1;
+  string userId = 2;
+  bytes src = 3;
+  string countryCode = 4;
+  string description = 5;
+}
+
+message LikePhotoRequest {
+  string photoId = 1;
+  string userId = 2;
+}
+
+message DeletePhotoRequest {
+  string photoId = 1;
+  string userId = 2;
+}
+
+message PhotoResponse {
+  repeated Photo photos = 1;
+  bool hasNext = 2;
+}
+
+message Photo {
+  string id = 1;
+  bytes src = 2;
+  string countryCode = 3;
+  string description = 4;
+  google.protobuf.Timestamp creationDate = 5;
+  Likes likes = 6;
+}
+
+message Likes {
+  int32 total = 1;
+  repeated Like likes = 2;
+}
+
+message Like {
+  string photoId = 1;
+  string userId = 2;
+  google.protobuf.Timestamp creationDate = 3;
+}
+
+message StatisticRequest {
+  repeated string userIds = 1;
+}
+
+message CountryStatisticResponse {
+  string countryCode = 1;
+  int32 count = 2;
+}
+
+message StatisticResponse {
+  repeated CountryStatisticResponse statistic = 1;
+}

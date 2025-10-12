@@ -24,8 +24,8 @@ export const AllTable = () => {
             setPage={setPage}
             hasNextPage={hasNextPage}
             hasPreviousPage={hasPreviousPage}
-            onSearchSubmit={onSearchSubmit}
             setSearch={handleInputSearch}
+            onSearchSubmit={onSearchSubmit}
         />
     )
 }

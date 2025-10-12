@@ -1,0 +1,6 @@
+guru.qa.rangiffler.tests.e2e.jupiter.extension.CookieJarExtension
+guru.qa.rangiffler.tests.e2e.jupiter.extension.SqlLogExtension
+guru.qa.rangiffler.tests.e2e.jupiter.extension.TestMethodContextExtension
+guru.qa.rangiffler.tests.e2e.jupiter.extension.AllureBackendLogsExtension
+guru.qa.rangiffler.tests.e2e.jupiter.extension.AllureUploadExtension
+guru.qa.rangiffler.tests.e2e.jupiter.extension.DatabasesExtension
